@@ -1,2 +1,59 @@
-build/
+# --- game data and artwork are copyrighted: never commit them ---
+*.wad
+*.WAD
+*.lmp
+*.LMP
+DOOMBG.BIN
+*.jpg
+*.jpe
+*.jpeg
+# the one WAD that belongs here is PrBoom's own data file (GPL)
+!engines/prboom/data/PRBOOM.WAD
+
+# --- build output and binaries (publish them as GitHub Release assets instead) ---
+engines/vanilla/build/
+engines/vanilla/DOOM.BIN
+engines/prboom/build/
+engines/prboom/DOOMBOOM.BIN
+*.BIN
+*.flt
+*.o
+*.elf
+
+*.map
+*.d
+# the prebuilt files of each tagged release live in releases/<tag>/ (see releases/README.md)
+!releases/**/*.BIN
+!releases/**/*.flt
+!releases/**/*.WAD
+
+# --- test output ---
+/tmp/
+launcher/tests/mt
+engines/vanilla/tests/ht
+__pycache__/
+*.pyc
+
+# --- runtime files that end up on the SD card / firmware material ---
+A/
+DOOM*.TXT
+DOOM*.CFG
+RAMMAP.TXT
+RAMCHK.TXT
+RAMARM.TXT
+prboom.cfg
+tranmap.dat
+PRIMARY*.BIN
+PRIMARY*.c
+*.dump
+
+# --- CHDK trees are not part of this repository ---
+chdk/
+trunk/
+
+# --- editors / OS ---
+.vscode/
+.idea/
+*.swp
 .DS_Store
+Thumbs.db

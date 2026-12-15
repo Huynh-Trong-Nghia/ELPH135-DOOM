@@ -1,0 +1,45 @@
+--- a/modules/games/elph135_audio.h	2026-10-13 11:37:49.759249915 +0000
++++ b/modules/games/elph135_audio.h	2026-10-13 11:37:49.760996224 +0000
+@@ -284,6 +284,13 @@
+ }
+ 
+ // Call this often (every ~5 ms). Refills buffers, detects stalls/underruns/end.
++// Elapsed ms between two tick values, never negative. Canon's buffer-complete callback runs in another
++// task and may stamp ea.t_cb_last AFTER ea_pump() sampled 'now' (the refill takes time): a plain unsigned
++// subtraction then wraps to ~4.29e9 ms and the watchdog reports a bogus STALL (seen on a real camera).
++static unsigned int ea_since(unsigned int now, unsigned int ref) {
++    int d = (int)(now - ref);
++    return d < 0 ? 0u : (unsigned int)d;
++}
+ // Returns the current state (EA_RUN/EA_DRAIN keep going; EA_DONE/EA_STALL/EA_ERR = finished).
+ static int ea_pump(void) {
+     unsigned int now = EA_NOW();
+@@ -317,15 +324,16 @@
+     }
+     if (ea.eof && ea.state == EA_RUN) { ea.state = EA_DRAIN; EA_LOGF("producer EOF at t=%u", (unsigned int)(now - ea.t_begin)); }
+ 
+-    // 3) progress watchdog
++    // 3) progress watchdog (fresh clock: the refill above may have taken a long time)
++    now = EA_NOW();
+     {
+         unsigned int ref = ea.cb_buf ? ea.t_cb_last : ea.t_start;
+         unsigned int lim = ea.cb_buf ? (ea.cfg.stall_ms ? ea.cfg.stall_ms : ea.expect_ms * 4u + 500u) : EA_FIRST_CB_MS;
+-        if (ea_busy_count() > 0 && (now - ref) > lim) {
++        if (ea_busy_count() > 0 && ea_since(now, ref) > lim) {
+             ea.state = EA_STALL;
+             ea.err = ea.cb_buf ? EA_E_STALL : EA_E_NOSTART;
+             EA_LOGF("STALL: no buffer-complete callback for %u ms (limit %u) cbBuf=%u busy=%d",
+-                    (unsigned int)(now - ref), lim, ea.cb_buf, ea_busy_count());
++                    ea_since(now, ref), lim, ea.cb_buf, ea_busy_count());
+             ea_dump("stall");
+             EA_FLUSH();
+             return ea.state;
+@@ -334,7 +342,7 @@
+ 
+     // 4) finished?
+     if (ea.state == EA_DRAIN && ea_busy_count() == 0) {
+-        unsigned int since = now - (ea.cb_buf ? ea.t_cb_last : ea.t_start);
++        unsigned int since = ea_since(now, ea.cb_buf ? ea.t_cb_last : ea.t_start);
+         if (ea.cb_end || since > EA_END_WAIT_MS) {
+             EA_LOGF("drained: cbEnd=%u (end-notification %s) after %u ms", ea.cb_end,
+                     ea.cb_end ? "RECEIVED" : "MISSING", (unsigned int)(now - ea.t_begin));

@@ -1,0 +1,12 @@
+# Lines the launcher needs in CHDK's trunk/modules/Makefile (launcher/install.sh adds them for you; to do it by hand:
+#  1. add  $Odoom.flt $Oramtest.flt  to the module list (the long line that contains $Otetris.flt $Osnake.flt ...),
+#  2. add the lines below next to the other "$O<name>.flt: $Ogui_<name>.o" rules and "$Ogui_<name>.o: games/..." dependency lines.
+# Do NOT replace CHDK's Makefile with a copy: it also holds the rules of your other projects.
+$Odoom.flt: $Ogui_doom.o
+$Oramtest.flt: $Ogui_ramtest.o
+$Ogui_doom.o: games/gui_doom.c games/doom_chdk_abi.h games/doom_audio_glue.h games/doom_menu_glue.h games/elph135_audio_v4.h games/simple_game.c games/doom_fe_draw.h games/doom_fe_glue.h games/doom_select.h games/doom_wadcheck.h games/doom_font8x16.h games/doom_clock.h games/doom_logview.h games/doom_osk.h games/doom_runguard.h
+# A missing/old driver helper must fail at COMPILE time with the line number, not as 'elf2flt unknown symbol' at link time (per-object only).
+# CHDK libc only provides __gnu_thumb1_case_uqi/uhi/sqi (no _shi): a big switch compiled as a signed-halfword jump table fails in elf2flt, so no jump tables.
+$Ogui_doom.o: CFLAGS += -Werror=implicit-function-declaration -fno-jump-tables
+$Ogui_ramtest.o: games/gui_ramtest.c games/ramtest_core.h games/simple_game.c
+$Ogui_ramtest.o: CFLAGS += -Werror=implicit-function-declaration -fno-jump-tables

@@ -1,0 +1,15 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.md text eol=lf
+*.BIN binary
+*.WAD binary
+*.wad binary
+*.flt binary
+*.png binary
+releases/**/SHA256SUMS text eol=lf
+releases/**/*.flt binary
+releases/**/*.BIN binary
+releases/**/*.WAD binary
