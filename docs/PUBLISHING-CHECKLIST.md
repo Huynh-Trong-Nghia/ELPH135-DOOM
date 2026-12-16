@@ -48,3 +48,6 @@ The repository text is ready (README banner, [../RELEASE-NOTES-v0.9.0-beta.md](.
 6. **Last look:** `git status` shows no `*.wad` / `*.BIN` / `*.flt` outside `engines/prboom/data/PRBOOM.WAD` and `releases/`; the grep for personal data above. Known and accepted: the sample path `C:\Users\Admin\Music\chdkptp-r1528\...` in `tools/elph135-bridge/` (a default and examples; it contains no personal information, change it if you prefer).
 7. **Tone:** keep the beta wording. Do not upgrade a claim without a log (`LIMITATIONS.md` labels: PC / CAM / NOT VERIFIED / FIXED, PC / FIXED, CAM).
 
+## Notes from the first CI run
+* If the repository is uploaded from Windows, git stores the shell scripts without the executable bit; `./script.sh` then fails on Linux (`Permission denied`, exit 126). The workflow and the test scripts call scripts through `bash`, so CI does not depend on it. To record the bit anyway: `git update-index --chmod=+x run-tests.sh launcher/install.sh launcher/tests/run.sh launcher/tools/*.sh engines/vanilla/*.sh engines/vanilla/tests/*.sh engines/prboom/*.sh engines/prboom/tests/*.sh` and commit.
+
