@@ -90,3 +90,5 @@ run-tests.sh         runs every PC test that needs only gcc
 * **Maintainer's request (not a licence condition):** this is a hobby project, published as open source for the community; the maintainer asks that it is used and shared **non-commercially**. The licence itself (GPL-2.0, which this code must use because it builds on GPL engines) does **not** forbid commercial use, but it does require the matching source for any binary you distribute.
 * GPL-2.0-only for this repository's code ([LICENSE](LICENSE)); engines keep their own GPL headers ([CREDITS.md](CREDITS.md)). Binaries you build or share must come with the matching source.
 * **Never commit or share WADs, DOOM artwork, or Canon firmware dumps** ([docs/PUBLISHING-CHECKLIST.md](docs/PUBLISHING-CHECKLIST.md)). DOOM is a trademark of id Software / ZeniMax.
+<!-- Camera Firmware Hacks: temporary maintainer-verification line, will be removed once the check is done -->
+<!-- cfh-adBqsOFn3o42CF5NIe61yHYJrLUHnFgr -->
