@@ -3,7 +3,7 @@
 # (the vanilla-engine sound test also needs network access once to fetch doomgeneric: ./run-tests.sh --with-vanilla)
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"; RC=0
-"$ROOT/launcher/tests/run.sh" || RC=1
+bash "$ROOT/launcher/tests/run.sh" || RC=1
 echo "=== autosave slots must fit DOOM's 3-bit save-slot field (vanilla) and stay out of the menu"
 V=$(grep -E '^#define SLOT_(LEVEL|TIMED) ' "$ROOT/engines/vanilla/src/doomgeneric_chdk.c" | awk '{print $3}' | tr '\n' ' ')
 for s in $V; do if [ "$s" -gt 7 ] || [ "$s" -lt 6 ]; then echo "FAIL: vanilla autosave slot $s must be 6 or 7 (0..5 are shown by the menu, above 7 wraps)"; RC=1; fi; done
@@ -23,6 +23,6 @@ echo "=== PrBoom: memory allocator (alloc_test)"
 gcc -g -O1 -fsanitize=address,undefined -w -std=gnu99 -I"$ROOT/engines/vanilla/src" -Dmalloc=my_malloc -Dfree=my_free -Drealloc=my_realloc -Dcalloc=my_calloc -c "$PB/platform/pb_alloc.c" -o "$OUT/pb_alloc.o"
 gcc -g -O1 -fsanitize=address,undefined -w -std=gnu99 -I"$ROOT/engines/vanilla/src" -o "$OUT/alloc_test" "$PB/tests/alloc_test.c" "$OUT/pb_alloc.o"
 ASAN_OPTIONS=detect_leaks=0 "$OUT/alloc_test" || RC=1
-if [ "${1:-}" = "--with-vanilla" ]; then echo "=== vanilla engine"; "$ROOT/engines/vanilla/tests/run.sh" || RC=1; fi
+if [ "${1:-}" = "--with-vanilla" ]; then echo "=== vanilla engine"; bash "$ROOT/engines/vanilla/tests/run.sh" || RC=1; fi
 [ $RC = 0 ] && echo "ALL TESTS PASSED" || echo "SOME TESTS FAILED"
 exit $RC

@@ -14,7 +14,7 @@ command -v arm-none-eabi-gcc >/dev/null || { echo "arm-none-eabi-gcc not found (
 TC="$(dirname "$(command -v arm-none-eabi-gcc)")/.."
 
 SRC="$HERE/build/doomgeneric/doomgeneric"
-[ -d "$SRC" ] || "$HERE/fetch-doomgeneric.sh"       # pinned upstream commit, see that script
+[ -d "$SRC" ] || bash "$HERE/fetch-doomgeneric.sh"       # pinned upstream commit, see that script
 # the launcher module (modules/games/) keeps its own copy of the ABI header: both sides MUST be identical (a stale copy = "no member named ..." or a silent layout mismatch)
 if ! cmp -s "$HERE/src/doom_chdk_abi.h" "$HERE/../../launcher/modules/games/doom_chdk_abi.h"; then
   echo "ERROR: engines/vanilla/src/doom_chdk_abi.h and launcher/modules/games/doom_chdk_abi.h differ - copy one over the other" >&2; exit 1

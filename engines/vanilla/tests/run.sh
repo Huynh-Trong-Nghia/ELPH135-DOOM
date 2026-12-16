@@ -4,7 +4,7 @@
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"; OUT="${OUT:-/tmp/doomtests}"; mkdir -p "$OUT"
 DG="$HERE/../build/doomgeneric/doomgeneric"
-[ -d "$DG" ] || "$HERE/../fetch-doomgeneric.sh"
+[ -d "$DG" ] || bash "$HERE/../fetch-doomgeneric.sh"
 export ASAN_OPTIONS=detect_leaks=0
 gcc -g -O1 -fsanitize=address,undefined -w -std=gnu11 -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast \
     -DNORMALUNIX -DCMAP256 -DFEATURE_SOUND -DDOOMGENERIC_RESX=320 -DDOOMGENERIC_RESY=200 \
