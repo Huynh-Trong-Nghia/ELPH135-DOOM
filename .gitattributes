@@ -16,3 +16,4 @@ releases/**/*.WAD binary
 
 *.h linguist-language=C
 *.inl linguist-language=C
+*.c linguist-language=C
