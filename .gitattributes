@@ -13,3 +13,6 @@ releases/**/SHA256SUMS text eol=lf
 releases/**/*.flt binary
 releases/**/*.BIN binary
 releases/**/*.WAD binary
+
+*.h linguist-language=C
+*.inl linguist-language=C
