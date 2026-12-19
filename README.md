@@ -26,6 +26,18 @@ Runs as a [CHDK](https://chdk.fandom.com/wiki/CHDK) game module; two engines to 
 * **Remote control from a PC (optional):** *Settings -> Yield CPU to chdkptp* (off by default, **may lower the frame rate**, asks for confirmation) lets `chdkptp` and the web bridge in [`tools/elph135-bridge`](tools/elph135-bridge/README.md) press keys and watch the game over USB through a RAM mailbox ([docs/reference/PTP-MAILBOX.md](docs/reference/PTP-MAILBOX.md)). The bridge needs this switch ON. *Tried on the camera (keys, events, 8-bit video, web page): works; the video performance has not been benchmarked.*
 * Clock, date and battery in the menus; FPS / TPS counter; performance options (detail, FAST 2x display, light music).
 
+## What the launcher looks like
+Photos taken on the camera. First the launcher's front-end menu (plain, not polished yet):
+
+<img src="docs/images/launcher-front-end-menu.jpg" width="49%" alt="The launcher's front-end menu on a Canon ELPH 135: start the Boom engine, choose a WAD, a PWAD and a DEH file"> <img src="docs/images/launcher-choose-wad.jpg" width="49%" alt="The launcher's WAD checker: no compatibility problem found for DOOM2.WAD">
+
+And the games running on the camera: DOOM II (left) and Ultimate DOOM (right), menu and gameplay:
+
+<img src="docs/images/doom2-menu.jpg" width="49%" alt="DOOM II main menu on the camera's screen"> <img src="docs/images/ultimate-doom-menu.jpg" width="49%" alt="Ultimate DOOM main menu on the camera's screen">
+<img src="docs/images/doom2-gameplay.jpg" width="49%" alt="DOOM II in a level on a Canon ELPH 135"> <img src="docs/images/ultimate-doom-gameplay.jpg" width="49%" alt="Ultimate DOOM in a level on a Canon ELPH 135">
+
+*DOOM game content (c) id Software / ZeniMax; DOOM is their trademark. The photos only show this project working; no game file is included (see [docs/images/README.md](docs/images/README.md)).* Videos: the links at the top and [docs/media/README.md](docs/media/README.md).
+
 ## Quick start (details: [docs/INSTALL.md](docs/INSTALL.md))
 ```bash
 # 1. CHDK trunk that already builds for your camera (ixus145_elph135, fw 100c); xPack GCC 11.3.1 for the engines
@@ -89,6 +101,4 @@ run-tests.sh         runs every PC test that needs only gcc
 * **Copyright (C) 2026 Huỳnh Trọng Nghĩa and contributors.** Original code written with the assistance of Claude (Anthropic); third-party components keep their own notices ([CREDITS.md](CREDITS.md)).
 * **Maintainer's request (not a licence condition):** this is a hobby project, published as open source for the community; the maintainer asks that it is used and shared **non-commercially**. The licence itself (GPL-2.0, which this code must use because it builds on GPL engines) does **not** forbid commercial use, but it does require the matching source for any binary you distribute.
 * GPL-2.0-only for this repository's code ([LICENSE](LICENSE)); engines keep their own GPL headers ([CREDITS.md](CREDITS.md)). Binaries you build or share must come with the matching source.
-* **Never commit or share WADs, DOOM artwork, or Canon firmware dumps** ([docs/PUBLISHING-CHECKLIST.md](docs/PUBLISHING-CHECKLIST.md)). DOOM is a trademark of id Software / ZeniMax.
-<!-- Camera Firmware Hacks: temporary maintainer-verification line, will be removed once the check is done -->
-<!-- cfh-adBqsOFn3o42CF5NIe61yHYJrLUHnFgr -->
+* **Never commit or share WADs, game asset files, or Canon firmware dumps** ([docs/PUBLISHING-CHECKLIST.md](docs/PUBLISHING-CHECKLIST.md)). The only game pictures here are a few small **photos of the camera running DOOM II and Ultimate DOOM** (`docs/images/`, shown by the maintainer's decision; they will be removed if a rights holder asks). DOOM is a trademark of id Software / ZeniMax.

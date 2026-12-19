@@ -26,6 +26,18 @@ Chạy như một module game của [CHDK](https://chdk.fandom.com/wiki/CHDK); c
 * **Điều khiển từ máy tính (tùy chọn):** *Settings -> Yield CPU to chdkptp* (mặc định tắt, **có thể làm giảm số khung hình/giây**, có hỏi xác nhận) cho `chdkptp` và cầu nối web ở [`tools/elph135-bridge`](tools/elph135-bridge/README.vi.md) bấm phím và xem game qua USB thông qua hộp thư RAM ([docs/reference/PTP-MAILBOX.md](docs/reference/PTP-MAILBOX.md)). Bridge cần công tắc này ở ON. *Đã thử trên máy thật (phím, sự kiện, video 8-bit, trang web): chạy tốt; hiệu năng truyền video chưa được benchmark.*
 * Đồng hồ, ngày và pin trong menu; bộ đếm FPS / TPS; tùy chọn hiệu năng (chi tiết, hiển thị FAST 2x, nhạc nhẹ).
 
+## Launcher trông thế nào
+Ảnh chụp trên máy ảnh. Trước hết là menu đầu game (front-end) của launcher (còn đơn giản, chưa được trau chuốt):
+
+<img src="docs/images/launcher-front-end-menu.jpg" width="49%" alt="Menu front-end của launcher trên Canon ELPH 135: chạy engine Boom, chọn WAD, PWAD và file DEH"> <img src="docs/images/launcher-choose-wad.jpg" width="49%" alt="Bộ kiểm tra WAD của launcher: không phát hiện vấn đề tương thích với DOOM2.WAD">
+
+Và các game đang chạy trên máy ảnh: DOOM II (trái) và Ultimate DOOM (phải), menu và gameplay:
+
+<img src="docs/images/doom2-menu.jpg" width="49%" alt="Menu chính DOOM II trên màn hình máy ảnh"> <img src="docs/images/ultimate-doom-menu.jpg" width="49%" alt="Menu chính Ultimate DOOM trên màn hình máy ảnh">
+<img src="docs/images/doom2-gameplay.jpg" width="49%" alt="DOOM II trong một màn chơi trên Canon ELPH 135"> <img src="docs/images/ultimate-doom-gameplay.jpg" width="49%" alt="Ultimate DOOM trong một màn chơi trên Canon ELPH 135">
+
+*Nội dung game DOOM (c) id Software / ZeniMax; DOOM là nhãn hiệu của họ. Ảnh chỉ để cho thấy dự án chạy được; không kèm file game nào (xem [docs/images/README.md](docs/images/README.md)).* Video: các liên kết ở đầu trang và [docs/media/README.md](docs/media/README.md).
+
 ## Bắt đầu nhanh (chi tiết: [docs/vi/CAI-DAT.md](docs/vi/CAI-DAT.md))
 ```bash
 # 1. CHDK trunk đã build được cho máy bạn (ixus145_elph135, fw 100c); xPack GCC 11.3.1 cho các engine
@@ -89,4 +101,4 @@ run-tests.sh         chạy mọi test cần mỗi gcc
 * **Copyright (C) 2026 Huỳnh Trọng Nghĩa and contributors.** Mã gốc được viết với sự hỗ trợ của Claude (Anthropic); các thành phần của bên thứ ba giữ nguyên thông báo bản quyền của họ ([CREDITS.md](CREDITS.md)).
 * **Đề nghị của chủ dự án (không phải điều kiện giấy phép):** đây là dự án sở thích, công bố mã nguồn mở cho cộng đồng; chủ dự án đề nghị chỉ dùng và chia sẻ **phi thương mại**. Bản thân giấy phép (GPL-2.0, bắt buộc vì dự án dựa trên các engine GPL) **không cấm** dùng thương mại, nhưng yêu cầu kèm mã nguồn tương ứng cho mọi file nhị phân bạn phân phối.
 * GPL-2.0-only cho mã của repo này ([LICENSE](LICENSE)); các engine giữ tiêu đề GPL riêng ([CREDITS.md](CREDITS.md)). File nhị phân bạn build hoặc chia sẻ phải đi kèm mã nguồn tương ứng.
-* **Không bao giờ commit hoặc chia sẻ WAD, đồ họa DOOM, hay bản dump firmware Canon** ([docs/PUBLISHING-CHECKLIST.md](docs/PUBLISHING-CHECKLIST.md)). DOOM là nhãn hiệu của id Software / ZeniMax.
+* **Không bao giờ commit hoặc chia sẻ WAD, file tài nguyên game, hay bản dump firmware Canon** ([docs/PUBLISHING-CHECKLIST.md](docs/PUBLISHING-CHECKLIST.md)). Hình ảnh game duy nhất ở đây là vài **ảnh chụp nhỏ máy ảnh đang chạy DOOM II và Ultimate DOOM** (`docs/images/`, đưa lên theo quyết định của chủ dự án; sẽ gỡ nếu chủ sở hữu quyền yêu cầu). DOOM là nhãn hiệu của id Software / ZeniMax.

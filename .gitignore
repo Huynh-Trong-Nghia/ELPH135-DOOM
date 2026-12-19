@@ -7,6 +7,8 @@ DOOMBG.BIN
 *.jpg
 *.jpe
 *.jpeg
+# photos of the camera running the launcher / DOOM II / Ultimate DOOM may live here, nowhere else (rule 1b, docs/images/README.md)
+!docs/images/*.jpg
 # the one WAD that belongs here is PrBoom's own data file (GPL)
 !engines/prboom/data/PRBOOM.WAD
 

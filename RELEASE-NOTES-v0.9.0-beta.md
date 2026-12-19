@@ -43,7 +43,7 @@ Demo videos of the game running on the camera, hosted on YouTube (not part of th
 * **Maintainer's request (not a licence condition):** please use and share it **non-commercially**. GPL-2.0 itself does not forbid commercial use, but whoever distributes binaries must also provide the matching source.
 * **Unofficial, no warranty (GPL-2.0).** You use it at your own risk, on your own camera. The code runs from RAM and by design does not write to the camera's flash memory (this was **not formally audited**); CHDK itself has its own risks.
 * **Use a spare SD card** and keep your photos backed up.
-* **No game WADs, no DOOM artwork, no Canon firmware** are included or may be shared (the one `.WAD` shipped is `PRBOOM.WAD`, the Boom engine's own GPL data file). DOOM is a trademark of id Software / ZeniMax; Canon, ELPH, IXUS, DryOS are trademarks of their owners; this project is not affiliated with them or with CHDK ([CREDITS.md](CREDITS.md)).
+* **No game WADs, no game asset files, no Canon firmware** are included or may be shared (the one `.WAD` shipped is `PRBOOM.WAD`, the Boom engine's own GPL data file). The repository's README shows a few small **photos of the camera running DOOM II and Ultimate DOOM** (maintainer's decision; they show game content (c) id Software and will be removed if a rights holder asks); the release itself carries only the binaries and checksums. DOOM is a trademark of id Software / ZeniMax; Canon, ELPH, IXUS, DryOS are trademarks of their owners; this project is not affiliated with them or with CHDK ([CREDITS.md](CREDITS.md)).
 * Binaries come with the matching source: this repository at the tag `v0.9.0-beta`.
 
 ## Install in short

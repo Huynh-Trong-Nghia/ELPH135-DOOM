@@ -14,6 +14,14 @@ releases/**/*.flt binary
 releases/**/*.BIN binary
 releases/**/*.WAD binary
 
+# GitHub language statistics (Linguist): this project is C. Header files are C by default, but make it explicit
+# so that no header can ever be counted as C++ or Objective-C; .inl files are otherwise reported as C++.
 *.h linguist-language=C
 *.inl linguist-language=C
+<<<<<<< HEAD
 *.c linguist-language=C
+=======
+# Optional (not enabled): count only this project's own code by treating the upstream PrBoom sources as vendored:
+# engines/prboom/prboom/** linguist-vendored
+docs/images/*.jpg binary
+>>>>>>> 4f40962 (Add launcher and gameplay screenshots to README)
